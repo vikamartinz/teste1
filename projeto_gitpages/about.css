@@ -1,0 +1,110 @@
+
+@import url("https://fonts.googleapis.com/css?family=Poppins:200,300,400,500,600,700,800,900&display=swap");
+
+.control-toggle { display: none !important; }
+
+body.about-davi   { --clr: #2b86a8; --accent: #2b86a8; }
+body.about-lorena { --clr: #d9625c; --accent: #d9625c; }
+
+.about-stage {
+  position: fixed; inset: 130px 0 70px 0; z-index: 10;
+  display: grid; place-items: center;
+  pointer-events: none;
+  font-family: "Poppins", sans-serif;
+}
+.about-stage * { font-family: "Poppins", sans-serif; }
+.about-fit { transform-origin: center center; }
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.about-card {
+  position: relative; z-index: 1;
+  width: 300px; height: 350px;
+  display: flex; justify-content: center; align-items: center;
+  transition: .5s; transition-delay: .5s;
+  animation: fadeInUp 1s ease-out;
+  pointer-events: auto;
+}
+.about-card:is(:hover, .open) { width: 600px; transition-delay: .5s; }
+
+.about-card .circle {
+  position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+  border-radius: 20px;
+  display: flex; justify-content: center; align-items: center;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { filter: drop-shadow(0 0 10px var(--clr)) drop-shadow(0 0 60px var(--clr)); }
+  50%      { filter: drop-shadow(0 0 20px var(--clr)) drop-shadow(0 0 90px var(--clr)); }
+}
+
+.about-card .circle::before {
+  content: ""; position: absolute;
+  width: 350px; height: 350px; border-radius: 50%;
+  background: #191919;
+  border: 8px solid var(--clr);
+  transition: .5s, background .5s;
+  transition-delay: .75s, 1s;
+  filter: drop-shadow(0 0 10px var(--clr)) drop-shadow(0 0 60px var(--clr));
+  animation: pulseGlow 3s infinite;
+}
+.about-card:is(:hover, .open) .circle::before {
+  transition-delay: .5s;
+  width: 100%; height: 100%;
+  border-radius: 20px;
+  background: var(--clr);
+}
+
+.about-card .circle .logo-name {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  color: #fff; text-transform: uppercase; text-align: center;
+  transition: .5s; transition-delay: .5s;
+}
+.about-card .circle .logo-name strong { font-size: 3.4rem; font-weight: 800; letter-spacing: .06em; line-height: 1; text-shadow: 0 0 18px var(--clr); }
+.about-card .circle .logo-name small  { font-size: .72rem; font-weight: 400; letter-spacing: .3em; opacity: .75; }
+.about-card:is(:hover, .open) .circle .logo-name { transform: scale(0); transition-delay: 0s; }
+
+.about-card .content {
+  position: absolute; width: 50%; left: 20%;
+  padding: 20px;
+  opacity: 0; visibility: hidden;
+  transition: .5s;
+}
+.about-card:is(:hover, .open) .content {
+  transition-delay: .75s;
+  opacity: 1; visibility: visible; left: 20px;
+}
+.about-card .content h2 { color: #fff; text-transform: uppercase; font-size: 2.5em; line-height: 1em; margin: 0; }
+.about-card .content .role { color: rgba(255,255,255,.8); font-size: .78rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin: 8px 0 0; }
+.about-card .content p.bio { color: #fff; font-size: .9rem; line-height: 1.5; margin: 10px 0 0; }
+.about-card .content a {
+  position: relative; color: #fff; background: #191919;
+  padding: 10px 20px; border-radius: 10px;
+  display: inline-block; text-decoration: none; font-weight: 600; font-size: .9rem;
+  margin-top: 14px; transition: all .3s ease;
+}
+.about-card .content a:hover {
+  background: #fff; color: var(--accent);
+  box-shadow: 0 5px 15px rgba(0,0,0,.3);
+  transform: translateY(-3px);
+}
+
+.about-switch {
+  position: fixed; z-index: 30; left: 50%; bottom: 3vh; transform: translateX(-50%);
+  display: flex; gap: 12px; font-family: "Mona Sans", "Poppins", sans-serif;
+}
+.about-switch a {
+  text-decoration: none; color: #4a3320; font-weight: 600; font-size: 14px;
+  padding: 10px 18px; border-radius: 999px;
+  background: linear-gradient(160deg, #fff6df, #f6e5bd);
+  border: 2px solid #8a5a2e;
+  box-shadow: 0 0 0 2px rgba(255,244,214,.75), 0 8px 16px rgba(30,20,10,.4);
+  transition: transform .2s, box-shadow .2s;
+}
+.about-switch a:hover { transform: translateY(-3px); box-shadow: 0 0 0 2px #fff4d6, 0 0 18px 4px rgba(255,236,170,.7), 0 12px 20px rgba(30,20,10,.45); }
+
+
