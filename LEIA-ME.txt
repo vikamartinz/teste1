@@ -1,0 +1,10 @@
+
+
+1. Extraia todos os arquivos deste ZIP.
+2. Envie o conteúdo diretamente para a raiz do repositório GitHub.
+3. Abra **Settings > Pages** no repositório.
+4. Em **Build and deployment**, escolha **Deploy from a branch**.
+5. Selecione a branch `main` e a pasta `/ (root)`.
+6. Salve. O GitHub Pages usará o arquivo `index.html` que está nesta raiz.
+
+O site é estático e mantém os arquivos de imagens nas pastas `Image` e os arquivos HTML, CSS e JavaScript na raiz.

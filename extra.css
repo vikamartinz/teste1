@@ -1,0 +1,191 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --gl-border: #c6c3c3;
+  --gl-text: #fff;
+}
+
+.home-info-wrap {
+  position: fixed; z-index: 40;
+  left: 0; right: 0; top: 112px; bottom: calc(9vh + 104px);
+  display: grid; place-items: center;
+  padding: 0 14px;
+  pointer-events: none;
+}
+.home-info {
+  pointer-events: auto;
+  position: relative;
+  width: min(640px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  padding: 4em 2em 1.6em;
+  color: var(--gl-text);
+  background: rgba(10, 18, 30, .38);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+  border: 2px solid var(--gl-border);
+  border-radius: 15px;
+  box-shadow: 0 0 10px 2px rgba(0,0,0,.2);
+  font-family: "Poppins", "Mona Sans", sans-serif;
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.35) transparent;
+}
+.home-info .tab,
+.gl-tab {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  display: flex; align-items: center; justify-content: center;
+  min-width: 170px; height: 46px; padding: 0 22px;
+  background: var(--gl-border); color: #000;
+  border-radius: 0 0 18px 18px;
+  font-size: 18px; font-weight: 500; white-space: nowrap;
+}
+.home-info .tab::before, .gl-tab::before,
+.home-info .tab::after,  .gl-tab::after {
+  content: ""; position: absolute; top: 0; width: 22px; height: 22px; background: transparent;
+}
+.home-info .tab::before, .gl-tab::before { left: -22px; border-top-right-radius: 50%; box-shadow: 11px 0 0 0 var(--gl-border); }
+.home-info .tab::after,  .gl-tab::after  { right: -22px; border-top-left-radius: 50%; box-shadow: -11px 0 0 0 var(--gl-border); }
+
+.home-info dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 26px; }
+.home-info dl > div { min-width: 0; }
+.home-info dt { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; opacity: .7; margin: 0 0 2px; text-shadow: 0 1px 6px rgba(0,0,0,.5); }
+.home-info dd { margin: 0; font-size: 16px; font-weight: 500; line-height: 1.3; text-shadow: 0 1px 8px rgba(0,0,0,.55); overflow-wrap: anywhere; }
+.home-info .wide { grid-column: 1 / -1; }
+.home-info .proposta { font-size: 14px; font-weight: 400; line-height: 1.6; }
+@media (max-width: 640px) {
+  .home-info-wrap { top: 118px; bottom: calc(5vh + 172px); }
+  .home-info { padding: 3.8em 1.2em 1.2em; }
+  .home-info dl { grid-template-columns: 1fr; gap: 10px; }
+  .home-info dd { font-size: 15px; }
+}
+
+.control-toggle { display: none !important; }
+body.page-glass .gl-scroll {
+  position: fixed; inset: 0; z-index: 10;
+  overflow-y: auto; padding: 118px 16px 28px;
+  background: rgba(0,0,0,.18);
+  font-family: "Poppins", sans-serif;
+  color: var(--gl-text);
+  scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.4) transparent;
+}
+body.page-glass .gl-scroll *, body.page-glass .gl-scroll { box-sizing: border-box; }
+body.page-glass .gl-scroll a { color: #fff; }
+
+.gl-box {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1100px;
+  padding: 5.4em 2em 2em;
+  border: 2px solid var(--gl-border);
+  border-radius: 15px;
+  background: rgba(10, 18, 30, .34);
+  backdrop-filter: blur(25px); -webkit-backdrop-filter: blur(25px);
+  box-shadow: 0 0 10px 2px rgba(0,0,0,.2);
+}
+.gl-box .gl-tab { height: 56px; font-size: 24px; }
+.gl-lead { text-align: center; margin: 0 auto 22px; max-width: 640px; font-size: 15px; line-height: 1.6; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+
+.gl-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin-bottom: 24px; }
+.gl-chip {
+  font: 500 14px "Poppins", sans-serif; color: #fff; cursor: pointer;
+  padding: 8px 20px; border-radius: 30px;
+  background: transparent; border: 2px solid var(--gl-border);
+  transition: background .25s, color .25s, transform .2s;
+}
+.gl-chip:hover { transform: translateY(-2px); background: rgba(255,255,255,.18); }
+.gl-chip.active { background: #ececec; color: #000; }
+
+.gl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 18px; margin: 0; padding: 0; list-style: none; }
+.gl-item { margin: 0; }
+.gl-card {
+  position: relative; display: block; width: 100%; padding: 0; cursor: pointer;
+  aspect-ratio: 16 / 11; overflow: hidden;
+  border-radius: 14px; border: 2px solid rgba(255,255,255,.55);
+  background: rgba(255,255,255,.1);
+  box-shadow: 0 8px 18px rgba(0,0,0,.28);
+  transition: transform .3s cubic-bezier(.3,1.4,.5,1), box-shadow .3s, border-color .3s;
+}
+.gl-card:hover, .gl-card:focus-visible { transform: translateY(-6px) scale(1.02); border-color: #fff; box-shadow: 0 16px 28px rgba(0,0,0,.4), 0 0 22px rgba(255,255,255,.35); outline: none; }
+.gl-card img { position: absolute !important; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.gl-ph {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  color: #fff; text-align: center; font-size: 13px;
+}
+.gl-ph b { font-size: 34px; font-weight: 700; line-height: 1; text-shadow: 0 2px 8px rgba(0,0,0,.35); }
+.gl-ph i { font-size: 30px; opacity: .85; }
+.gl-ph.davi   { background: linear-gradient(150deg, #5fb8d6, #2b86a8); }
+.gl-ph.lorena { background: linear-gradient(150deg, #f29a7e, #d9625c); }
+.gl-cap {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 12px 10px;
+  background: linear-gradient(transparent, rgba(0,0,0,.72));
+  text-align: left; font-size: 13px; line-height: 1.3; color: #fff;
+}
+.gl-cap strong { display: block; font-size: 14px; font-weight: 600; }
+.gl-cap span { opacity: .8; font-size: 12px; }
+.gl-empty { text-align: center; padding: 30px 0; opacity: .85; }
+
+.gl-modal {
+  position: fixed; inset: 0; z-index: 200000; display: none;
+  align-items: center; justify-content: center; padding: 24px;
+  background: rgba(8, 14, 24, .72); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+  font-family: "Poppins", sans-serif; color: #fff;
+}
+.gl-modal.open { display: flex; }
+.gl-modal figure { margin: 0; max-width: min(960px, 92vw); max-height: 88vh; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.gl-modal .gl-big { max-width: 100%; max-height: 68vh; border-radius: 14px; border: 2px solid rgba(255,255,255,.7); box-shadow: 0 20px 50px rgba(0,0,0,.5); object-fit: contain; background: rgba(255,255,255,.08); }
+.gl-modal .gl-ph-big { width: min(640px, 86vw); aspect-ratio: 16/11; border-radius: 14px; border: 2px solid rgba(255,255,255,.7); position: relative; overflow: hidden; }
+.gl-modal figcaption { text-align: center; max-width: 640px; line-height: 1.5; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
+.gl-modal figcaption strong { display: block; font-size: 18px; }
+.gl-nav {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  width: 46px; height: 46px; border-radius: 50%; cursor: pointer;
+  font: 400 26px/1 "Poppins", sans-serif; color: #fff;
+  background: rgba(255,255,255,.16); border: 2px solid rgba(255,255,255,.6);
+  transition: background .2s;
+}
+.gl-nav:hover { background: rgba(255,255,255,.32); }
+.gl-nav.prev { left: 18px; } .gl-nav.next { right: 18px; }
+.gl-close { position: absolute; top: 18px; right: 18px; transform: none; font-size: 22px; }
+
+.ct-grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 34px; }
+.ct-info h2, .ct-form h2 { font-size: 20px; font-weight: 600; margin: 0 0 14px; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+.ct-info p { margin: 0 0 14px; line-height: 1.6; font-size: 15px; text-shadow: 0 1px 8px rgba(0,0,0,.55); }
+.ct-mail { display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 16px; text-decoration: none; word-break: break-all; }
+.ct-mail:hover, .ct-social a:hover { text-decoration: underline; }
+.ct-social { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 10px; }
+.ct-social a {
+  display: flex; align-items: center; gap: 12px; text-decoration: none; font-size: 15px;
+  padding: 10px 16px; border-radius: 30px;
+  border: 2px solid var(--gl-border); background: rgba(255,255,255,.08);
+  transition: background .25s, transform .2s;
+}
+.ct-social a:hover { background: rgba(255,255,255,.22); transform: translateX(4px); text-decoration: none; }
+.ct-social i { font-size: 22px; }
+
+.ct-field { position: relative; display: flex; flex-direction: column; margin: 22px 0; }
+.ct-field:first-of-type { margin-top: 8px; }
+.ct-input {
+  width: 100%; font: 400 16px "Poppins", sans-serif; color: #fff; background: transparent;
+  padding: 14px 20px; border: 2px solid var(--gl-border); border-radius: 30px; outline: none;
+}
+.ct-input:focus { border-color: #fff; }
+textarea.ct-input { min-height: 130px; border-radius: 22px; resize: vertical; }
+.ct-label { position: absolute; top: 15px; left: 20px; transition: .2s; pointer-events: none; text-shadow: 0 1px 6px rgba(0,0,0,.35); }
+.ct-input:focus ~ .ct-label, .ct-input:valid ~ .ct-label {
+  top: -11px; font-size: 13px; background: var(--gl-border); color: #000;
+  border-radius: 30px; padding: 0 10px; text-shadow: none;
+}
+.ct-submit {
+  width: 100%; height: 50px; border: none; border-radius: 30px; cursor: pointer;
+  background: #ececec; color: #000; font: 500 16px "Poppins", sans-serif; transition: .3s;
+}
+.ct-submit:hover { background: #fff; transform: translateY(-2px); }
+.ct-msg { min-height: 22px; margin: 4px 0 12px; text-align: center; font-size: 14px; font-weight: 500; text-shadow: 0 1px 6px rgba(0,0,0,.55); }
+.ct-msg.error { color: #ffd0cc; } .ct-msg.ok { color: #d6ffd2; }
+.ct-note { font-size: 12px; opacity: .75; text-align: center; margin-top: 12px; }
+
+@media (max-width: 760px) {
+  .ct-grid { grid-template-columns: 1fr; }
+  .gl-box { padding: 4.4em 1.1em 1.4em; }
+  .gl-nav.prev { left: 8px; } .gl-nav.next { right: 8px; }
+}
+@media (prefers-reduced-motion: reduce) { .gl-card, .gl-chip, .ct-social a { transition: none; } }
